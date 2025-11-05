@@ -1,0 +1,76 @@
+:root{
+  --bg:#0d0d0f; --fg:#fff; --muted:#a1a1aa; --rule:#17171a;
+  --card:#141417; --ink:#eaeaea; --accent:#8ab4ff;
+  --good:#78e08f; --warn:#f6b93b; --bad:#e55039;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height:1.6;
+}
+
+.hero{min-height:36vh; display:grid; place-items:center; text-align:center; padding:10vh 6vw 4vh;}
+.eyebrow{
+  margin:0 0 .6rem; color:var(--muted);
+  font:12px/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.18em; text-transform:uppercase;
+}
+.title{
+  margin:.1rem 0; color:var(--ink);
+  font: clamp(36px, 9vw, 120px)/1.04 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.04em; text-transform:uppercase;
+}
+.lede{max-width:70ch; opacity:.9}
+
+.ledger{
+  max-width:1200px; margin:0 auto 12vh; padding:0 6vw;
+  display:flex; flex-wrap:wrap; gap:22px; justify-content:center;
+}
+
+.tile{
+  width: min(100%, 540px); flex: 1 1 360px;
+  perspective: 1000px;
+}
+.face{
+  background: var(--card); border:1px solid var(--rule);
+  border-radius:16px; padding:22px; min-height:180px;
+  transition: transform .5s ease; transform-style: preserve-3d;
+  backface-visibility: hidden; position: relative;
+  box-shadow: 0 10px 26px rgba(0,0,0,.22);
+}
+.front{ display:flex; flex-direction:column; justify-content:center; }
+.back{
+  position:absolute; inset:0; transform: rotateY(180deg);
+}
+
+.tile:hover .front{ transform: rotateY(180deg); }
+.tile:hover .back{ transform: rotateY(0deg); }
+
+.app{
+  margin:0 0 .3rem 0;
+  font: 700 clamp(18px, 3.8vw, 28px)/1.1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.04em;
+}
+.spent{ margin:0; color:var(--muted); }
+
+.receipt{
+  margin:0 0 .4rem 0; color:var(--accent);
+  font: 700 14px/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.18em; text-transform:uppercase;
+}
+.back ul{ margin:.2rem 0 .6rem 0; padding-left: 1.1rem; }
+.back li{ margin:.1rem 0; }
+.total{ margin:0; color:var(--warn); font-weight:600; }
+
+@media (max-width:700px){
+  .tile{ flex-basis: 100%; }
+}
+
+body{ background:
+  radial-gradient(1200px 600px at 10% -10%, #1c1c21, transparent 60%),
+  radial-gradient(1200px 600px at 90% 110%, #17171c, transparent 60%),
+  var(--bg);
+}

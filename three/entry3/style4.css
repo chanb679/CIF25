@@ -1,0 +1,71 @@
+:root{
+  /* Time palette */
+  --dawn:#C9C2E0;        /* quiet lilac */
+  --morning:#F5EEDC;     /* warm beige */
+  --afternoon:#F5C16C;   /* light orange */
+  --evening:#C35C48;     /* red-brown */
+  --night:#1E1E2E;       /* navy black */
+
+  --ink:#111;            /* text on light bg */
+  --paper:#fff;          /* text on dark bg */
+  --stroke: rgba(0,0,0,.15);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{ margin:0; }
+
+/* Slides (full viewport), Fruitful-style minimal */
+.slide{
+  min-height:100svh; /* support mobile viewport */
+  display:grid; place-items:center;
+  padding: 8vh 6vw;
+}
+.inner{ width:min(1100px, 96vw); text-align:center; }
+
+/* Backgrounds */
+.dawn{ background: var(--dawn); color: var(--ink); }
+.morning{ background: var(--morning); color: var(--ink); }
+.afternoon{ background: var(--afternoon); color: var(--ink); }
+.evening{ background: var(--evening); color: var(--paper); }
+.night{ background: var(--night); color: var(--paper); }
+
+/* Image frame */
+.frame img {
+  width: auto;              /* 자동 비율 유지 */
+  height: 70vh;             /* 화면 높이의 70%까지만 */
+  object-fit: cover;        /* 넘치는 부분 잘라내기 */
+  display: block;
+  margin: 0 auto;
+  border: 2px solid var(--stroke);
+  box-shadow: 0 2px 14px rgba(0,0,0,.08);
+}
+
+
+
+/* Memo tone caption */
+.memo{
+  margin:.2rem auto 0;
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: clamp(16px, 2.3vw, 22px);
+  letter-spacing:.02em;
+}
+
+/* Prev / Next (bottom corners like reference) */
+.nav{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top: min(4vh, 36px);
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: clamp(12px, 2vw, 16px);
+}
+.nav a{
+  text-decoration:none; color: currentColor; opacity:.9;
+  padding:.3rem .5rem; border-radius:8px;
+  border:1px solid transparent;
+}
+.nav a:hover{ opacity:1; border-color: currentColor; }
+
+/* Remove default margins on small devices */
+@media (max-width:480px){
+  .inner{ width: 92vw; }
+}
