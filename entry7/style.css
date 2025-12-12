@@ -1,0 +1,176 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter",
+    "Segoe UI", sans-serif;
+  background: #020617;
+  color: #0f172a;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.machine {
+  width: min(420px, 100%);
+  border-radius: 24px;
+  background: #f9fafb;
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.5),
+    0 0 0 1px rgba(148, 163, 184, 0.35);
+  padding: 22px 22px 26px;
+  position: relative;
+}
+
+/* 상단 슬롯 */
+.slot {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e5e7eb, #cbd5f5, #e5e7eb);
+}
+
+.headline-block {
+  margin-top: 26px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin: 0 0 8px;
+}
+
+.title {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.lede {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* 버튼 */
+
+.print-btn {
+  margin-top: 16px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #f9fafb;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease,
+    box-shadow 0.16s ease;
+}
+
+.print-btn:hover {
+  background: #f9fafb;
+  color: #0f172a;
+  box-shadow: 0 0 0 1px #0f172a;
+  transform: translateY(-1px);
+}
+
+/* 영수증 래퍼 */
+
+.receipt-wrap {
+  margin-top: 18px;
+  padding-top: 8px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 실제 영수증 */
+
+.receipt {
+  width: 240px;
+  background: #fffdf5;
+  border-radius: 8px 8px 18px 18px;
+  box-shadow:
+    0 14px 25px rgba(15, 23, 42, 0.25),
+    0 0 0 1px rgba(209, 213, 219, 0.9);
+  padding: 14px 14px 16px;
+  border-top: 6px dashed #e5e7eb;
+  transform: translateY(-260px); /* 처음에는 위로 숨겨둠 */
+  opacity: 0;
+  transition:
+    transform 0.8s cubic-bezier(0.21, 0.77, 0.19, 0.99),
+    opacity 0.5s ease;
+}
+
+.receipt--visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.receipt-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin: 0 0 10px;
+}
+
+.receipt-line {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 11px;
+  margin: 0 0 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-total {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 11px;
+  margin: 8px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px dashed #e5e7eb;
+  padding-top: 6px;
+}
+
+.receipt-footer {
+  font-size: 10px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* 반응형 */
+
+@media (max-width: 480px) {
+  .machine {
+    width: 100%;
+  }
+}

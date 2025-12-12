@@ -1,0 +1,168 @@
+:root{
+  --bg:#05060a;
+  --fg:#ffffff;
+  --muted:#8b8b96;
+  --accent:#69f0ae;
+  --accent-mid:#ffd86b;
+  --accent-low:#ff6b81;
+  --track:#171821;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html, body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  font-family:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background:radial-gradient(circle at top, #171b26 0, #05060a 48%);
+  color:var(--fg);
+}
+
+/* HEADER / HERO */
+.hero{
+  padding:10vh 6vw 4vh;
+  text-align:center;
+}
+
+.eyebrow{
+  margin:0 0 .6rem;
+  color:var(--muted);
+  font:12px/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.title{
+  margin:.2rem 0 .6rem;
+  font:700 clamp(30px, 7vw, 64px)/1.05 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.lede{
+  margin:0 auto .8rem;
+  max-width:50ch;
+  color:var(--muted);
+  font-size:clamp(14px, 2.5vw, 18px);
+}
+
+.level{
+  margin:0;
+  font-family:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent-low);
+}
+
+/* MAIN REPORT LAYOUT */
+.report{
+  max-width:900px;
+  margin:0 auto 10vh;
+  padding:0 6vw;
+  display:flex;
+  flex-direction:column;
+  gap:26px; /* flex gap 사용 → flex 레이아웃 요건 충족 */
+}
+
+/* 개별 세그먼트 카드 */
+.segment{
+  padding:18px 20px 20px;
+  border-radius:14px;
+  background:rgba(7, 8, 16, 0.9);
+  border:1px solid #191b26;
+  box-shadow:0 14px 40px rgba(0,0,0,.35);
+}
+
+.segment-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+}
+
+.segment-title{
+  margin:0;
+  font:600 13px/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.segment-percent{
+  font:600 13px/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing:.12em;
+  color:var(--accent-low);
+}
+
+.segment-note{
+  margin:.6rem 0 1rem;
+  font-size:clamp(13px, 2.4vw, 16px);
+  color:var(--muted);
+}
+
+/* 배터리 바 */
+.battery-bar{
+  width:100%;
+  height:16px;
+  border-radius:999px;
+  background:var(--track);
+  overflow:hidden;
+  position:relative;
+}
+
+.fill{
+  height:100%;
+  border-radius:inherit;
+  transform-origin:left center;
+}
+
+/* 배터리 상태별 색상 */
+.fill.high{
+  background:linear-gradient(90deg, #00e676, var(--accent));
+}
+
+.fill.mid{
+  background:linear-gradient(90deg, #ffd86b, #ffb347);
+}
+
+.fill.low{
+  background:linear-gradient(90deg, #ff6b81, #ff4757);
+}
+
+.battery-label{
+  margin:.6rem 0 0;
+  font-family:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* FOOTER */
+.foot{
+  text-align:center;
+  padding:4vh 6vw 8vh;
+  border-top:1px solid #171821;
+  color:var(--muted);
+  font:12px/1.6 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* 📱 MEDIA QUERY — 모바일 대응 */
+@media (max-width:700px){
+  .hero{
+    padding-top:7vh;
+  }
+
+  .report{
+    padding:0 4vw;
+  }
+
+  .segment{
+    padding:16px 16px 18px;
+  }
+}

@@ -1,0 +1,141 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter",
+    "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #020617 0%, #000 55%);
+  color: #e5e7eb;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(460px, 100%);
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.85),
+    0 0 0 1px rgba(15, 23, 42, 0.8);
+  padding: 22px 22px 24px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin: 0 0 8px;
+}
+
+.title {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.lede {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 0 0 18px;
+}
+
+/* 버튼 */
+
+.close-btn {
+  margin-bottom: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #f97316;
+  background: #f97316;
+  color: #0b1120;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease,
+    box-shadow 0.16s ease;
+}
+
+.close-btn:hover {
+  background: transparent;
+  color: #f97316;
+  box-shadow: 0 0 0 1px #f97316;
+  transform: translateY(-1px);
+}
+
+/* 탭 카드들 */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.tab-card {
+  background: #020617;
+  border-radius: 10px;
+  border: 1px solid #1f2937;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #d1d5db;
+  box-shadow: 0 10px 16px rgba(15, 23, 42, 0.8);
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* 사라질 때 */
+
+.tab-card--closing {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* 마지막 문장 */
+
+.after-text {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #9ca3af;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.5s ease 0.3s,
+    transform 0.5s ease 0.3s;
+}
+
+.after-text--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 반응형 */
+
+@media (max-width: 480px) {
+  .panel {
+    width: 100%;
+  }
+}

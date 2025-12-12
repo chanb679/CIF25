@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ENTRY 7 — Attention Receipt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen">
+    <section class="machine">
+      <div class="slot"></div>
+
+      <div class="headline-block">
+        <p class="eyebrow">ENTRY 7</p>
+        <h1 class="title">Attention Receipt</h1>
+        <p class="lede">
+          Press the button to print a small statement of where my attention went this week.
+        </p>
+      </div>
+
+      <button class="print-btn" type="button" data-print>
+        PRINT ATTENTION RECEIPT
+      </button>
+
+      <div class="receipt-wrap">
+        <div class="receipt" id="receipt">
+          <p class="receipt-title">ATTENTION STATEMENT</p>
+          <p class="receipt-line">
+            focus (actual work) ............ <span>42 min</span>
+          </p>
+          <p class="receipt-line">
+            “just checking” scrolls ........ <span>31 min</span>
+          </p>
+          <p class="receipt-line">
+            tab hopping between apps ....... <span>18 min</span>
+          </p>
+          <p class="receipt-line">
+            background videos .............. <span>24 min</span>
+          </p>
+          <p class="receipt-line">
+            thinking about doing things .... <span>37 min</span>
+          </p>
+
+          <p class="receipt-total">
+            TOTAL ATTENTION SPENT ......... <span>152 min</span>
+          </p>
+
+          <p class="receipt-footer">
+            * not an exact number, but it feels about right.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

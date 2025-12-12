@@ -81,3 +81,32 @@
 
 </body>
 </html>
+
+...
+<!-- Slide 5 -->
+<section id="s5"> ... </section>
+
+<!-- Slide 6 (새 슬라이드 + Entry 4로 연결) -->
+<section id="s6" class="slide late">
+  <div class="inner">
+    <figure class="frame">
+      <img src="slides/newpic.JPG" alt="new moment">
+    </figure>
+    <p class="memo">A new meaningful moment here.</p>
+
+    <nav class="nav">
+      <a href="#s5" class="prev">Previous</a>
+      <a href="#" id="goEntry4" class="next">Next Entry →</a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  document.getElementById("goEntry4").addEventListener("click", function (e) {
+    e.preventDefault();
+    window.location.href = "../../entry4/entry4/index.html";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ENTRY 10 — Tabs I Didn’t Mean to Open</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- webfont -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="screen-center">
+
+    <h1 class="entry-heading">Tabs I Didn’t Mean to Open</h1>
+
+    <section class="window" aria-label="List of tabs that pulled my attention away">
+      <div class="window-topbar">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+        <span class="window-title">today’s “quick” tabs</span>
+      </div>
+
+      <div id="tab-stack" class="tab-stack">
+        <!-- JS가 탭 카드들을 여기 안에 추가함 -->
+      </div>
+    </section>
+
+    <button class="add-btn" type="button" data-add-tab>
+      ADD TAB
+    </button>
+
+    <p class="counter">
+      tabs opened: <span id="tab-count" aria-live="polite">0</span><br>
+      <span class="counter-note">
+        every click is another place my attention went this week.
+      </span>
+    </p>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

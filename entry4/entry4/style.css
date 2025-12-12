@@ -1,37 +1,191 @@
-:root{
-  --bg:#9a1a1a;
-  --fg:#fff;
-  --muted:#e7e7e7;
-  --note:#ffea61;
-  --note-pink:#ffc0cb;
-  --note-mint:#b7f2cf;
-  --note-orange:#ffb24d;
-  --shadow: rgba(0,0,0,.2);
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
 }
-*{ box-sizing:border-box; }
-html,body{ height:100%; }
-body{ margin:0; background:var(--bg); color:var(--fg); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif; line-height:1.6; }
 
-.hero{ min-height: 32vh; display:grid; place-items:center; text-align:center; padding: 8vh 6vw 4vh; }
-.eyebrow{ margin:0 0 .4rem; opacity:.8; letter-spacing:.18em; text-transform:uppercase; font:12px/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
-.title{ margin:.1rem 0; font: clamp(28px, 8vw, 96px)/1.02 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
-.lede{ max-width:72ch; margin:.4rem auto 0; opacity:.9; }
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #000;
+  color: #fff;
+}
 
-.board{ max-width: 1100px; margin: 0 auto 12vh; padding: 0 6vw; display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; justify-items:center; align-items:start; }
-.note{ display:block; width: 160px; min-height:110px; padding: 12px 12px 18px; background: var(--note); color:#111; text-decoration:none; border-radius:6px; box-shadow: 0 8px 18px var(--shadow); transform: rotate(calc(var(--tilt, 0) * 1deg)); position:relative; isolation:isolate; font: 600 14px/1.4 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; text-transform: lowercase; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
-.note:hover{ transform: translateY(-4px) rotate(calc(var(--tilt, 0) * 1deg)); box-shadow: 0 12px 26px rgba(0,0,0,.28); filter: brightness(1.02); }
-.note::after{ content:""; position:absolute; inset: -6px -6px auto auto; width: 24px; height: 10px; background: rgba(0,0,0,.14); filter: blur(2px); opacity:.2; border-radius:2px; transform: rotate(-8deg); }
-.note--pink{ background: var(--note-pink); }
-.note--mint{ background: var(--note-mint); }
-.note--orange{ background: var(--note-orange); }
-.board .note:nth-child(4n+1){ --tilt: -2; } .board .note:nth-child(4n+2){ --tilt: 1.2; } .board .note:nth-child(4n+3){ --tilt: -0.8; } .board .note:nth-child(4n+4){ --tilt: 2.3; }
+.screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
 
-.lightbox{ position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; place-items: center; padding: 6vw; z-index: 20; }
-.lightbox:target{ display:grid; }
-.card{ max-width: 640px; width: min(90vw, 640px); background: #111; color:#fff; border: 1px solid #222; border-radius:12px; padding: 24px 24px 28px; box-shadow: 0 14px 40px rgba(0,0,0,.4); position:relative; }
-.card h2{ margin:0 0 .6rem 0; font: 700 18px/1.2 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing:.08em; text-transform: uppercase; color: var(--muted); }
-.card p{ margin:0; font-size: 16px; }
-.close{ position:absolute; top: 8px; right: 16px; font-size: 28px; color:#aaa; text-decoration:none; }
-.close:hover{ color:#fff; }
+.panel {
+  width: min(560px, 100%);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 22px;
+  padding: 22px 22px 18px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+}
 
-.foot{ text-align:center; opacity:.7; font:12px/1.6 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; padding: 8vh 6vw; }
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lede {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.72);
+  max-width: 52ch;
+}
+
+.list {
+  margin-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* “checkbox” row (but not actually checkable) */
+.item {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.35);
+  cursor: default;
+  outline: none;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.item:hover,
+.item:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.22);
+}
+
+.box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.35);
+  position: relative;
+}
+
+/* faint “ghost check” that never becomes real */
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.item:hover .box::after,
+.item:focus-visible .box::after {
+  opacity: 1;
+}
+
+.task {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.90);
+}
+
+.status {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+/* status appears on hover/focus */
+.item:hover .status,
+.item:focus-visible .status {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+}
+
+.clear-btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.clear-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.55);
+}
+
+.footer {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 12px;
+}
+
+/* small shake animation when user tries to “check” */
+.shake {
+  animation: shake 280ms ease;
+}
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-3px); }
+  50%  { transform: translateX(3px); }
+  75%  { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* dim list effect when "clear" is attempted */
+.dim {
+  opacity: 0.55;
+}
+
+/* responsive */
+@media (max-width: 480px) {
+  .title { font-size: 22px; }
+  .item { grid-template-columns: 18px 1fr; }
+  .status { display: none; }
+}

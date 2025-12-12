@@ -1,0 +1,75 @@
+/* Base */
+body {
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* Big title behind buttons */
+.big-title {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  font-size: 42px;
+  color: white;
+  opacity: 0.14; /* background-like */
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  z-index: 0; /* behind floating buttons */
+  pointer-events: none; /* no blocking clicks */
+}
+
+.floating-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  z-index: 2; /* floating buttons are above the title */
+}
+
+/* Floating entry buttons */
+.float-btn {
+  position: absolute;
+  display: inline-block;
+  padding: 10px 24px;
+  font-size: 12px;
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  backdrop-filter: blur(4px);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  animation: floaty 12s infinite ease-in-out;
+  opacity: 0.85;
+}
+
+/* Hover effect */
+.float-btn:hover {
+  transform: scale(1.2);
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Floating animation */
+@keyframes floaty {
+  0%   { transform: translateY(0) translateX(0); }
+  25%  { transform: translateY(-20px) translateX(12px); }
+  50%  { transform: translateY(0) translateX(20px); }
+  75%  { transform: translateY(20px) translateX(-12px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+body {
+  cursor: url("eyecursor.png") 12 12, auto !important;
+}
+
+a, button {
+  cursor: url("eyecursor.png") 12 12, pointer !important;
+}
+
+
+
+
+
+

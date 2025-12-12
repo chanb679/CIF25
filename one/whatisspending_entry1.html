@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Entry 1 — What is Spending </title>
+  <title>Entry 1 — What is Spending</title>
+
   <style>
     body {
       background-color: #000;
@@ -14,34 +15,69 @@
       padding: 4rem 2rem;
       line-height: 1.5;
     }
-    section { margin: 0 auto 10rem auto; max-width: 80ch; }
+
+    section { 
+      margin: 0 auto 10rem auto; 
+      max-width: 80ch; 
+    }
+
     h1 {
       font-size: 8vw;
       text-align: center;
       margin: 0 0 2rem 0;
     }
+
     h2 {
       font-size: 5vw;
       margin: 0 0 1.5rem 0;
       text-align: center;
     }
+
     p, dl, dt, dd, details, summary {
       font-size: 2.4vw;
       text-align: center;
       margin: 0 auto 1rem auto;
     }
+
     dl { margin-top: 2rem; }
-    hr { border: none; border-top: 1px solid #333; margin: 3rem auto; width: 60%; }
-    .hint { text-align:center; font-size: 1rem; color:#999; letter-spacing:.12em; margin-top: 1rem; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #333;
+      margin: 3rem auto;
+      width: 60%;
+    }
+
+    /* 🔵 Circle Button */
+    .circle-btn {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 6rem auto 0 auto;
+      cursor: pointer;
+      font-size: 2vw;
+      letter-spacing: 0.1em;
+      transition: 0.3s ease;
+    }
+
+    .circle-btn:hover {
+      background-color: #fff;
+      color: #000;
+    }
   </style>
 </head>
+
 <body>
+
   <section id="intro">
     <h1>WHAT IS SPENDING?</h1>
     <p><em>Spending</em> is the act of exchange — of money, time, energy, or emotion.</p>
     <p>It reveals what we value, what we waste, and what we hold onto.</p>
     <hr>
-   
   </section>
 
   <section id="definition">
@@ -49,8 +85,10 @@
     <dl>
       <dt>Exchange</dt>
       <dd>Giving one resource to receive another (money ⇄ goods, time ⇄ experience, attention ⇄ content).</dd>
+
       <dt>Record</dt>
       <dd>Each transaction leaves a trace (receipts, logs, memories).</dd>
+
       <dt>Tension</dt>
       <dd>Need vs. want, restraint vs. impulse, value vs. waste.</dd>
     </dl>
@@ -58,28 +96,44 @@
 
   <section id="types">
     <h2>TYPES OF SPENDING</h2>
+
     <details open>
       <summary><strong>Financial</strong> — money as currency</summary>
       <p>food, transit, shopping, subscriptions</p>
     </details>
+
     <details>
       <summary><strong>Time</strong> — hours as currency</summary>
       <p>We cannot refund time. we can only re-allocate what remains.</p>
     </details>
+
     <details>
       <summary><strong>Emotional</strong> — attention and care</summary>
       <p>Invisible costs: worry, overthinking, the price of saying “yes”.</p>
     </details>
+
     <details>
       <summary><strong>Digital / Data</strong> — clicks and traces</summary>
       <p>“Free” products bill you in data and habits.</p>
-  
-    <details>
     </details>
+
     <details>
-      <summary><strong>Energy / Mental</strong> — effort </summary>
-      <p>every choice costs a little willpowerp</p>
+      <summary><strong>Energy / Mental</strong> — effort</summary>
+      <p>every choice costs a little willpower</p>
     </details>
   </section>
+
+  <!-- 🔵 CLICKABLE CIRCLE BUTTON -->
+  <div class="circle-btn" id="goTwo">
+    NEXT →
+  </div>
+
+  <script>
+  document.getElementById("goTwo").addEventListener("click", function () {
+    window.location.href = "../two/entry2/index.html";
+  });
+</script>
+
+
 </body>
 </html>

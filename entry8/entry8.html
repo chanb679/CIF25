@@ -1,11 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <title>ENTRY 8 — Close All Tabs?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <main class="screen">
+    <section class="panel">
+      <p class="eyebrow">ENTRY 8</p>
+      <h1 class="title">Close All Tabs?</h1>
+      <p class="lede">
+        A small simulation of what it would feel like to close everything
+        I kept “just in case”. Press the button to let the open tabs
+        disappear, and see what remains.
+      </p>
+
+      <button class="close-btn" type="button" data-close>
+        CLOSE ALL TABS
+      </button>
+
+      <div class="tabs" id="tabs">
+        <div class="tab-card">half-written message</div>
+        <div class="tab-card">random shop I didn’t need</div>
+        <div class="tab-card">video I already watched</div>
+        <div class="tab-card">article I only skimmed</div>
+        <div class="tab-card">“how to focus better” search</div>
+      </div>
+
+      <p class="after-text" id="after-text">
+        attention reset (for now).
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>

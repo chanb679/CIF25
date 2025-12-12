@@ -6,7 +6,30 @@
   <title>Entry 2 — Financial Spending</title>
   <link rel="stylesheet" href="style.css" />
   <meta name="description" content="Entry 2 — Financial Spending. Click a date to see where I spent money that day.">
+
+  <style>
+    .circle-btn {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 5rem auto;
+      cursor: pointer;
+      font-size: 1.6rem;
+      letter-spacing: 0.1em;
+      transition: 0.3s ease;
+      color: #fff;
+    }
+    .circle-btn:hover {
+      background-color: #fff;
+      color: #000;
+    }
+  </style>
 </head>
+
 <body>
   <header class="hero" role="banner">
     <div class="hero__inner">
@@ -22,8 +45,19 @@
     <a class="menu__item" href="days/2025-10-17.html">2025/10/17</a>
   </main>
 
-  <footer class="foot" role="contentinfo">
+  <!-- ENTRY 3로 이동 버튼 -->
+  <div class="circle-btn" id="goThree">
+    NEXT →
+  </div>
 
+  <script>
+    document.getElementById("goThree").addEventListener("click", function () {
+      // two/entry2/index.html  →  ../../three/entry3/two.html
+      window.location.href = "../../three/entry3/two.html";
+    });
+  </script>
+
+  <footer class="foot" role="contentinfo">
   </footer>
 </body>
 </html>
